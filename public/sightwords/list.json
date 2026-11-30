@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-11-16",
+  "updated": "2026-11-30",
   "lists": [
     {
       "id": "decodable-word-list",
@@ -121,6 +121,12 @@
       "name": "List 11",
       "wordCount": 5,
       "url": "https://timelessblur.com/sightwords/list/list-11.json"
+    },
+    {
+      "id": "list-12",
+      "name": "List 12",
+      "wordCount": 5,
+      "url": "https://timelessblur.com/sightwords/list/list-12.json"
     }
   ]
 }
