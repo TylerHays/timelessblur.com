@@ -9,7 +9,8 @@
     "speechRate": 0.4,
     "practiceTortoiseSmallest": 0.5,
     "practiceTortoiseLargest": 2,
-    "practiceTurtleBurst": 20
+    "practiceTurtleBurst": 20,
+    "photoListUsesModel": 1
   },
   "appVersions": {
     "1.2": {

@@ -51,6 +51,9 @@ const TUNABLES = {
   // Little turtles at the end of a perfect session; fewer right is fewer.
   // 0 turns the burst off.
   practiceTurtleBurst: [0, 100],
+  // A switch: whether a photo's words may be picked out by Apple's on-device
+  // model. 0 leaves every photo to be tapped. From 1.4.
+  photoListUsesModel: [0, 1],
 };
 const warnings = [];
 const checkBlock = (where, block) => {
