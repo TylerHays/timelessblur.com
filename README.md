@@ -38,7 +38,8 @@ so the app can tell when a cached copy is stale.
 
 `public/sightwords/config.json` tunes the app without a release: timings like the
 answer double-tap guard and how long practice keeps the screen awake. The app fetches
-it at launch, at most once a day, and keeps the last good copy for offline launches.
+it in the background on every launch (1.1 and 1.2 wait `configRefreshHours` between
+fetches) and keeps the last good copy for offline launches.
 
 ```json
 {
@@ -65,15 +66,20 @@ it at launch, at most once a day, and keeps the last good copy for offline launc
 - Allowed keys and ranges are listed in `scripts/check-sightwords.mjs`, which must
   match `AppConfig.Tunables` in the app. Unknown keys and non-numbers fail the
   deploy. Out-of-range values only warn, because the app clamps them.
-- Devices pick up a change within a day, plus the 5-minute cache. A development build
+- Devices pick up a change on their next launch after the 5-minute cache
+  (1.1 and 1.2 within `configRefreshHours`). A development build
   can fetch immediately from Settings → Developer → Fetch Now.
 - **Never move this file.** Its address is compiled into every build that ships.
 
 ## Release notes
 
 `public/sightwords/whats-new.html` has a section for every version of the app,
-newest first. Add one when a release goes live on the App Store, not when it is
-submitted — before then it announces features nobody can get.
+newest first. Add one when a release is submitted for review, so it is up the
+day the release goes live. Nothing announces the page, so during review only
+somebody who goes looking sees it; if the review is rejected for long or the
+release pulled, take the section down. Above the releases, **Coming soon** names
+features being worked on — never a version or a date, so one can slip without
+the page being wrong.
 
 - This is the full record. The app shows its own shorter What's New after an
   update, written in the app; the two are not meant to match.
